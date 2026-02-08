@@ -8,11 +8,9 @@ Phase V focuses on **advanced task management**, **event-driven architecture**, 
 ## 🚀 Features
 
 ### ✅ Priority Management
-- Three priority levels: **High, Medium, Low**
+- Three priority levels: High, Medium, Low
 - Color-coded priority badges
 - Filter and sort tasks by priority
-
----
 
 ### 🏷️ Tag Management
 - Multiple tags per task
@@ -20,30 +18,22 @@ Phase V focuses on **advanced task management**, **event-driven architecture**, 
 - Tag-based filtering
 - On-the-fly tag creation
 
----
-
 ### 🔍 Advanced Search & Filtering
 - Full-text search (title & description)
 - Combined filters (status, priority, tags)
 - Optimized queries for fast performance
 
----
-
 ### 📅 Due Date Management
-- Due date assignment (`YYYY-MM-DD`)
+- Due date assignment (YYYY-MM-DD)
 - Overdue task indicators (red & bold)
 - Date-based sorting
 - Proper date validation
-
----
 
 ### 🔁 Recurring Tasks
 - Daily, Weekly, Monthly recurrence
 - Automatic task regeneration on completion
 - Preserves task properties (priority, tags, description)
 - Intelligent next due-date calculation
-
----
 
 ### 🔃 Advanced Sorting
 - Sort by:
@@ -64,13 +54,11 @@ Phase V focuses on **advanced task management**, **event-driven architecture**, 
 - `filter_priority` → High | Medium | Low
 - `filter_tag` → tag name
 - `search` → keyword search
-- `sort` →  
-  `due_date_asc`, `due_date_desc`  
-  `priority_asc`, `priority_desc`  
-  `title_asc`, `title_desc`  
-  `created_at_asc`, `created_at_desc`
-
----
+- `sort` →
+  - `due_date_asc`, `due_date_desc`
+  - `priority_asc`, `priority_desc`
+  - `title_asc`, `title_desc`
+  - `created_at_asc`, `created_at_desc`
 
 ### `POST /api/tasks/`
 ```json
@@ -82,7 +70,6 @@ Phase V focuses on **advanced task management**, **event-driven architecture**, 
   "due_date": "2026-12-31",
   "recurrence": "weekly"
 }
-
 PATCH /api/tasks/{id}/complete
 
 Marks task as completed
@@ -130,51 +117,26 @@ Frontend (.env.local)
 NEXT_PUBLIC_API_URL=http://localhost:8000
 
 
-⚠️ Never commit .env files. Ensure they are added to .gitignore.
+⚠️ Never commit .env files. Always include them in .gitignore.
 
 🧪 Development
-Install Dependencies
+# Install dependencies
 npm install
 
-Run Backend
+# Run Backend
 cd backend
 uvicorn main:app --reload
 
-Run Frontend
+# Run Frontend
 cd frontend
 npm run dev
 
 🧪 Testing
 
-Unit tests for business logic
+Unit tests for backend logic
 
-Integration tests for API endpoints
+Integration tests for APIs
 
-End-to-end user workflow tests
+End-to-end workflow tests
 
 Performance testing for search & filters
-
-🏗️ Architecture
-Layer	Technology
-Frontend	Next.js 16+, TypeScript, Tailwind CSS
-
-## ☁️ Cloud Deployment (Short & Clean)
-
-The application is designed for cloud-native deployment using modern DevOps practices.
-
-Platform: Oracle Cloud OKE (Kubernetes)
-
-Architecture: Microservices with Dapr sidecars
-
-Event Streaming: Kafka (Redpanda)
-
-State Management: PostgreSQL via Dapr
-
-CI/CD: GitHub Actions for automated builds & deployments
-
-Monitoring: Prometheus & Grafana
-
-This setup enables scalability, resilience, and event-driven communication in a production environment.
-Backend	FastAPI, Python 3.11+, SQLModel
-Database	PostgreSQL (JSONB for tags)
-API Style	RESTful JS
